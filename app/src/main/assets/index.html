@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5efe1">
+<title>墨读 · 阅读器</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="phone" class="phone">
+
+  <!-- ============ 书架页 ============ -->
+  <section id="page-shelf" class="page active">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">墨</span>
+        <div class="brand-text"><b>墨读</b><small>静心阅读</small></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-search" aria-label="搜索">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5L20.49 20zM10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-import" aria-label="导入">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shelf-scroll">
+      <!-- 继续阅读卡片 -->
+      <div class="continue-card" id="continue-card">
+        <div class="continue-cover" id="continue-cover">三</div>
+        <div class="continue-info">
+          <span class="continue-label">继续阅读</span>
+          <h3 id="continue-title">三体</h3>
+          <p id="continue-progress">已读 42% · 第 12 章</p>
+          <div class="progress-track"><div class="progress-fill" id="continue-bar" style="width:42%"></div></div>
+        </div>
+        <button class="continue-play" id="btn-continue" aria-label="继续阅读">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>我的书架</h2>
+        <div class="tabs" id="shelf-tabs">
+          <button class="tab active" data-filter="all">全部</button>
+          <button class="tab" data-filter="reading">在读</button>
+          <button class="tab" data-filter="done">已读完</button>
+        </div>
+      </div>
+
+      <div class="book-grid" id="book-grid"><!-- JS 渲染 --></div>
+
+      <div class="shelf-footer" id="shelf-footer">共 6 本书 · 累计阅读 128 小时</div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="shelf">
+        <svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zm10 0h6v16h-6z"/></svg><span>书架</span>
+      </button>
+      <button class="nav-item" data-page="discover">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>发现</span>
+      </button>
+      <button class="nav-item" data-page="stats">
+        <svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zm5.5-5h3V19h-3zM16 12h3v7h-3z"/></svg><span>统计</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.8 7.8 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><span>设置</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ============ 阅读页 ============ -->
+  <section id="page-reader" class="page">
+    <div class="reader-top" id="reader-top">
+      <button class="icon-btn" id="btn-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+      </button>
+      <span class="reader-top-title" id="reader-title">三体</span>
+      <button class="icon-btn" id="btn-bookmark" aria-label="添加书签" title="添加书签">
+        <svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-toc" aria-label="目录">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-more" aria-label="更多">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+    </div>
+
+    <!-- 内屏专属：常驻目录侧栏 -->
+    <aside class="reader-side-toc" id="reader-side-toc">
+      <div class="side-toc-head">目录</div>
+      <div class="side-toc-list" id="side-toc-list"></div>
+    </aside>
+
+    <div class="reader-body" id="reader-body">
+      <div class="reader-body-inner">
+        <div class="chapter-title" id="chapter-title">第一章 疯狂年代</div>
+        <div class="chapter-content" id="chapter-content"><!-- JS 注入正文 --></div>
+        <div class="chapter-end">— 本章完 —</div>
+      </div>
+    </div>
+
+    <div class="reader-bottom" id="reader-bottom">
+      <button class="reader-ctrl" id="btn-prev-chapter"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg><span>上一章</span></button>
+      <button class="reader-ctrl" id="btn-chapter-list"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg><span>目录</span></button>
+      <button class="reader-ctrl" id="btn-bookmark-list"><svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg><span>书签</span></button>
+      <div class="reader-slider-wrap"><span id="chapter-progress-text">0%</span><input type="range" min="0" max="100" value="0" id="chapter-progress"></div>
+      <button class="reader-ctrl" id="btn-next-chapter"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg><span>下一章</span></button>
+    </div>
+
+    <!-- 点击中部唤出/隐藏工具栏 -->
+    <div class="tap-zone" id="tap-zone"></div>
+  </section>
+
+  <!-- ============ 其他页面占位 ============ -->
+  <section id="page-discover" class="page"><div class="placeholder"><div class="placeholder-icon">🔭</div><h2>发现</h2><p>在线书城 / 书源功能<br>将在后续版本开放</p></div></section>
+  <section id="page-stats" class="page"><div class="placeholder"><div class="placeholder-icon">📊</div><h2>阅读统计</h2><p>阅读时长 / 打卡日历 / 年度报告<br>将在后续版本开放</p></div></section>
+
+  <!-- ============ 设置页 ============ -->
+  <section id="page-settings" class="page">
+    <header class="topbar"><div class="brand"><div class="brand-text"><b>设置</b><small>打造你的阅读空间</small></div></div></header>
+    <div class="settings-scroll">
+      <div class="settings-group">
+        <div class="settings-group-title">外观</div>
+        <div class="setting-row"><span>主题</span><div class="theme-picker">
+          <button class="theme-dot active" data-theme="blue" title="现代靛蓝"></button>
+          <button class="theme-dot" data-theme="paper" title="羊皮纸"></button>
+          <button class="theme-dot" data-theme="green" title="护眼绿"></button>
+          <button class="theme-dot" data-theme="dark" title="夜间"></button>
+        </div></div>
+        <div class="setting-row"><span>字体</span><select class="font-select"><option value="system">系统默认</option><option value="song">宋体</option><option value="hei">黑体</option><option value="kai">楷体</option></select></div>
+        <div class="setting-row"><span>字号</span><div class="font-stepper"><button id="font-minus">−</button><b id="font-size-val">20</b><button id="font-plus">+</button></div></div>
+        <div class="setting-row"><span>行距</span><div class="font-stepper"><button id="line-minus">−</button><b id="line-height-val">1.8</b><button id="line-plus">+</button></div></div>
+        <div class="setting-row"><span>翻页方式</span><select id="page-mode-select"><option>仿真</option><option>平移</option><option>无动画</option></select></div>
+      </div>
+      <div class="settings-group">
+        <div class="settings-group-title">阅读</div>
+        <div class="setting-row"><span>屏幕常亮</span><label class="switch"><input type="checkbox" id="wake-switch"><i></i></label></div>
+        <div class="setting-row"><span>自动阅读</span><label class="switch"><input type="checkbox" id="auto-switch"><i></i></label></div>
+        <div class="setting-row"><span>显示页码</span><label class="switch"><input type="checkbox" id="pagenum-switch" checked><i></i></label></div>
+      </div>
+      <div class="settings-about">墨读 v1.0 · 为静心阅读而生</div>
+    </div>
+  </section>
+
+  <!-- ============ 弹层：目录 ============ -->
+  <div class="overlay" id="toc-overlay">
+    <div class="sheet toc-sheet">
+      <div class="sheet-head"><h3>目录</h3><button class="sheet-close" data-close="toc-overlay">×</button></div>
+      <div class="toc-list" id="toc-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：书签列表 ============ -->
+  <div class="overlay" id="bookmark-overlay">
+    <div class="sheet bookmark-sheet">
+      <div class="sheet-head"><h3>书签</h3><button class="sheet-close" data-close="bookmark-overlay">×</button></div>
+      <div class="bookmark-list" id="bookmark-list"></div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：更多设置 ============ -->
+  <div class="overlay" id="more-overlay">
+    <div class="sheet more-sheet">
+      <div class="sheet-head"><h3>阅读设置</h3><button class="sheet-close" data-close="more-overlay">×</button></div>
+      <div class="more-body">
+        <div class="setting-row"><span>字体</span><select class="font-select"><option value="system">系统默认</option><option value="song">宋体</option><option value="hei">黑体</option><option value="kai">楷体</option></select></div>
+        <div class="setting-row"><span>字号</span><div class="font-stepper"><button id="m-font-minus">−</button><b id="m-font-size-val">20</b><button id="m-font-plus">+</button></div></div>
+        <div class="setting-row"><span>主题</span><div class="theme-picker">
+          <button class="theme-dot active" data-theme="blue" title="现代靛蓝"></button>
+          <button class="theme-dot" data-theme="paper" title="羊皮纸"></button>
+          <button class="theme-dot" data-theme="green" title="护眼绿"></button>
+          <button class="theme-dot" data-theme="dark" title="夜间"></button>
+        </div></div>
+        <div class="setting-row"><span>行距</span><div class="font-stepper"><button id="m-line-minus">−</button><b id="m-line-height-val">1.8</b><button id="m-line-plus">+</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 弹层：导入 ============ -->
+  <div class="overlay" id="import-overlay">
+    <div class="sheet import-sheet">
+      <div class="sheet-head"><h3>导入书籍</h3><button class="sheet-close" data-close="import-overlay">×</button></div>
+      <div class="import-body">
+        <label class="import-drop" for="file-input">
+          <input type="file" id="file-input" accept=".txt,.epub" multiple>
+          <div class="import-icon">📂</div>
+          <div><b>点击选择本地书籍</b><p>支持 TXT / EPUB 格式</p></div>
+        </label>
+        <div class="import-note">导入的书籍仅保存在本机，不会上传任何服务器。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 提示 ============ -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- ============ 折叠形态切换（仅预览模拟，真机由系统折叠触发） ============ -->
+<div class="fold-switch" id="fold-switch">
+  <span class="fold-switch-label">屏幕形态</span>
+  <button class="fold-btn active" data-fold="outer">外屏 6.62″</button>
+  <button class="fold-btn" data-fold="inner">内屏 8.12″</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
