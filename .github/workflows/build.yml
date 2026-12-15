@@ -48,7 +48,7 @@ jobs:
         run: |
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           echo "APK: $APK"
-          keytool -list -printcert -jarfile "$APK" | head -20
+          keytool -printcert -jarfile "$APK" | head -20
 
       - name: 上传 Release APK（签名）
         uses: actions/upload-artifact@v4
