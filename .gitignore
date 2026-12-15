@@ -8,4 +8,6 @@
 .externalNativeBuild
 .cxx
 *.apk
+*.jks
+*.keystore
 gradle/wrapper/gradle-wrapper.jar
