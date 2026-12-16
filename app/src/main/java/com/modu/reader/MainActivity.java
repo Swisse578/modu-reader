@@ -41,8 +41,9 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);      // localStorage：进度/书签/设置记忆必需
         settings.setAllowFileAccess(false);       // 用 AssetLoader，无需 file://
         settings.setAllowContentAccess(true);
-        settings.setLoadWithOverviewMode(true);
-        settings.setUseWideViewPort(true);
+        // 关键：不要用 setUseWideViewPort/setLoadWithOverviewMode，
+        // 它们会让 window.innerWidth 失真，导致 H5 无法正确判断内外屏。
+        // 保留 index.html 里的 width=device-width，innerWidth 才等于真实 dp 宽度。
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         // 将 assets/ 映射为 https://appassets.androidplatform.net/assets/
@@ -98,11 +99,19 @@ public class MainActivity extends Activity {
         }
     }
 
-    // 折叠屏展开/折叠、旋转、多窗口：WebView 不重建，仅重新布局
+    // 折叠屏展开/折叠、旋转、多窗口：WebView 不重建，主动通知 H5 按新尺寸重排
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         webView.invalidate();
+        // window resize 事件在部分折叠场景不会自动触发，这里显式通知 H5 重新检测屏幕形态。
+        // postDelayed 等待 WebView 完成新尺寸的布局，再读取 innerWidth/innerHeight。
+        webView.postDelayed(new Runnable() {
+            @Override public void run() {
+                webView.evaluateJavascript(
+                    "if(window.__moduRelayout)window.__moduRelayout();", null);
+            }
+        }, 120);
     }
 
     // 返回键：在阅读页时先回书架，在书架页时退出

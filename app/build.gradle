@@ -26,8 +26,8 @@ android {
         applicationId 'com.modu.reader'
         minSdk 24
         targetSdk 35
-        versionCode 2
-        versionName '1.1'
+        versionCode 5
+        versionName '1.4'
 
         // 只打包 arm64-v8a，减小体积（Find N5 是 arm64）
         ndk {

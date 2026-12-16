@@ -90,11 +90,12 @@
       </button>
     </div>
 
-    <!-- 内屏专属：常驻目录侧栏 -->
+    <!-- 内屏专属：可收起目录侧栏 + 边缘把手 -->
     <aside class="reader-side-toc" id="reader-side-toc">
       <div class="side-toc-head">目录</div>
       <div class="side-toc-list" id="side-toc-list"></div>
     </aside>
+    <button class="toc-handle" id="toc-handle" aria-label="展开目录">目录</button>
 
     <div class="reader-body" id="reader-body">
       <div class="reader-body-inner">
@@ -132,7 +133,11 @@
           <button class="theme-dot" data-theme="green" title="护眼绿"></button>
           <button class="theme-dot" data-theme="dark" title="夜间"></button>
         </div></div>
-        <div class="setting-row"><span>字体</span><select class="font-select"><option value="system">系统默认</option><option value="song">宋体</option><option value="hei">黑体</option><option value="kai">楷体</option></select></div>
+        <div class="setting-row"><span>字体</span><select class="font-select">
+          <option value="system">系统默认</option><option value="song">宋体 · 思源宋</option>
+          <option value="hei">黑体 · 思源黑</option><option value="kai">楷体 · 霞鹜文楷</option>
+        </select></div>
+        <div class="setting-row"><span>字重</span><select class="weight-select"><option value="normal">常规</option><option value="bold">加粗</option></select></div>
         <div class="setting-row"><span>字号</span><div class="font-stepper"><button id="font-minus">−</button><b id="font-size-val">20</b><button id="font-plus">+</button></div></div>
         <div class="setting-row"><span>行距</span><div class="font-stepper"><button id="line-minus">−</button><b id="line-height-val">1.8</b><button id="line-plus">+</button></div></div>
         <div class="setting-row"><span>翻页方式</span><select id="page-mode-select"><option>仿真</option><option>平移</option><option>无动画</option></select></div>
@@ -168,7 +173,11 @@
     <div class="sheet more-sheet">
       <div class="sheet-head"><h3>阅读设置</h3><button class="sheet-close" data-close="more-overlay">×</button></div>
       <div class="more-body">
-        <div class="setting-row"><span>字体</span><select class="font-select"><option value="system">系统默认</option><option value="song">宋体</option><option value="hei">黑体</option><option value="kai">楷体</option></select></div>
+        <div class="setting-row"><span>字体</span><select class="font-select">
+          <option value="system">系统默认</option><option value="song">宋体 · 思源宋</option>
+          <option value="hei">黑体 · 思源黑</option><option value="kai">楷体 · 霞鹜文楷</option>
+        </select></div>
+        <div class="setting-row"><span>字重</span><select class="weight-select"><option value="normal">常规</option><option value="bold">加粗</option></select></div>
         <div class="setting-row"><span>字号</span><div class="font-stepper"><button id="m-font-minus">−</button><b id="m-font-size-val">20</b><button id="m-font-plus">+</button></div></div>
         <div class="setting-row"><span>主题</span><div class="theme-picker">
           <button class="theme-dot active" data-theme="blue" title="现代靛蓝"></button>
